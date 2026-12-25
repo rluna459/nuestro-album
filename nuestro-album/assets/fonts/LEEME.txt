@@ -1,0 +1,1 @@
+Las tipografías se cargan desde Google Fonts. Si preferís usar fuentes propias, guardalas acá y declaralas con @font-face en css/variables.css.

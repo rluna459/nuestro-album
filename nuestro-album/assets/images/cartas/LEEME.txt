@@ -1,0 +1,1 @@
+Carpeta opcional para fotos que acompañen cartas. En data/letters.js, completá el campo "foto" con la ruta, por ejemplo: "assets/images/cartas/carta-01.jpg".

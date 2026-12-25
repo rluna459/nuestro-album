@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Pide a los buscadores que no indexen el sitio (NO lo vuelve privado: ver README) -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F8EFE8">
+  <title>Nuestro álbum</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23784D5C'/><path d='M16 23C6 16 10 9 16 13c6-4 10 3 0 10z' fill='%23F2DDE1'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Kalam:wght@300;400&family=Karla:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Los textos y fotos NO se editan acá: están en la carpeta data/ -->
+
+  <div class="portada-carga" id="carga" aria-hidden="true">
+    <div class="portada-carga__libro">
+      <div class="portada-carga__hoja"></div>
+      <div class="portada-carga__tapa"><span id="carga-nombre"></span></div>
+    </div>
+  </div>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <nav class="nav" aria-label="Secciones">
+    <a class="nav__marca" href="#inicio" id="nav-marca"></a>
+    <ul class="nav__lista">
+      <li><a href="#inicio" data-nav="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 10v10h12V10"/></svg><span>Inicio</span></a></li>
+      <li><a href="#cancionero" data-nav="cancionero"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Cancionero</span></a></li>
+      <li><a href="#cartas" data-nav="cartas"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 6l9 7 9-7"/></svg><span>Cartas</span></a></li>
+      <li><a href="#historia" data-nav="historia"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 7h7M12 16H5"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="16" r="2"/></svg><span>Historia</span></a></li>
+      <li><a href="#futuro" data-nav="futuro"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6 6.5.5-5 4.2 1.6 6.3L12 16.6 6.4 20l1.6-6.3-5-4.2L9.5 9z"/></svg><span>Futuro</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="petalos" id="petalos" aria-hidden="true"></div>
+
+  <main id="contenido" tabindex="-1">
+    <section class="vista portada" id="inicio" data-vista="inicio" aria-labelledby="inicio-titulo">
+      <figure class="album-foto entrada" style="--orden:0">
+        <div class="album-foto__marco" data-parallax="0.04">
+          <img id="inicio-foto" alt="" width="800" height="1000">
+        </div>
+        <figcaption id="inicio-frase"></figcaption>
+      </figure>
+      <div class="portada__texto">
+        <h1 id="inicio-titulo" class="entrada" style="--orden:1"></h1>
+        <p id="inicio-descripcion" class="entrada" style="--orden:2"></p>
+        <p class="portada__fecha entrada" style="--orden:3">
+          <span id="inicio-etiqueta"></span> <time id="inicio-fecha"></time>
+          <small id="inicio-dias"></small>
+        </p>
+        <a class="boton entrada" style="--orden:4" href="#cancionero" id="inicio-boton"></a>
+      </div>
+    </section>
+
+    <section class="vista" id="cancionero" data-vista="cancionero" aria-labelledby="t-cancionero" hidden>
+      <header class="encabezado"><h2 id="t-cancionero" data-titulo="cancionero"></h2><p data-texto="cancionero"></p></header>
+      <ol class="canciones" id="lista-canciones"></ol>
+    </section>
+
+    <section class="vista" id="cartas" data-vista="cartas" aria-labelledby="t-cartas" hidden>
+      <header class="encabezado"><h2 id="t-cartas" data-titulo="cartas"></h2><p data-texto="cartas"></p></header>
+      <div class="buscador">
+        <label class="solo-lector" for="buscar-carta">Buscar cartas</label>
+        <input type="search" id="buscar-carta" placeholder="Buscar por título, palabra o número" autocomplete="off">
+        <div class="filtros" id="filtros-cartas" role="group" aria-label="Categorías"></div>
+      </div>
+      <p class="estado" id="estado-cartas" role="status"></p>
+      <ol class="sobres" id="lista-cartas"></ol>
+      <div class="paginas">
+        <button type="button" class="boton boton--suave" id="pagina-anterior">Página anterior</button>
+        <span id="pagina-actual"></span>
+        <button type="button" class="boton boton--suave" id="pagina-siguiente">Página siguiente</button>
+      </div>
+    </section>
+
+    <section class="vista" id="historia" data-vista="historia" aria-labelledby="t-historia" hidden>
+      <header class="encabezado"><h2 id="t-historia" data-titulo="historia"></h2><p data-texto="historia"></p></header>
+      <ol class="linea" id="linea-tiempo"></ol>
+    </section>
+
+    <section class="vista" id="futuro" data-vista="futuro" aria-labelledby="t-futuro" hidden>
+      <header class="encabezado"><h2 id="t-futuro" data-titulo="futuro"></h2><p data-texto="futuro"></p></header>
+      <ul class="suenos" id="lista-suenos"></ul>
+    </section>
+  </main>
+
+  <!-- Reproductor persistente -->
+  <aside class="reproductor" id="reproductor" aria-label="Reproductor" hidden>
+    <div class="reproductor__barra">
+      <p class="reproductor__titulo"><strong id="rep-titulo"></strong><span id="rep-artista"></span></p>
+      <button type="button" class="icono" id="rep-anterior" aria-label="Canción anterior"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5L9 12l10 7z"/></svg></button>
+      <button type="button" class="icono icono--lleno" id="rep-pausa" aria-label="Reproducir"></button>
+      <button type="button" class="icono" id="rep-siguiente" aria-label="Canción siguiente"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5l10 7-10 7z"/></svg></button>
+      <button type="button" class="icono" id="rep-cerrar" aria-label="Cerrar reproductor"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="reproductor__marco" id="rep-marco"></div>
+  </aside>
+
+  <dialog class="modal" id="modal-cancion" aria-labelledby="mc-titulo"></dialog>
+  <dialog class="modal modal--carta" id="modal-carta" aria-label="Carta"></dialog>
+  <dialog class="modal" id="modal-sueno" aria-labelledby="ms-titulo"></dialog>
+
+  <noscript><p class="estado">Este álbum necesita JavaScript para abrirse.</p></noscript>
+  <p class="aviso-local" id="aviso-local" hidden>Para ver el álbum abrilo con un servidor local (por ejemplo, Live Server). Las instrucciones están en README.md.</p>
+  <script>
+    /* Los módulos no funcionan abriendo el archivo con doble clic: avisamos. */
+    if (location.protocol === "file:") {
+      document.getElementById("aviso-local").hidden = false;
+      document.getElementById("carga").hidden = true;
+    } else {
+      /* Si algún archivo de data/ tiene un error de escritura, la app no arranca: avisamos. */
+      setTimeout(function () {
+        if (document.body.classList.contains("abierto")) return;
+        var aviso = document.getElementById("aviso-local");
+        aviso.textContent = "No se pudo abrir el álbum. Si editaste un archivo de data/, revisá comas y comillas (la consola del navegador, F12, indica la línea).";
+        aviso.hidden = false;
+        document.getElementById("carga").hidden = true;
+      }, 8000);
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

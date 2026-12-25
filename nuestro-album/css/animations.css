@@ -1,0 +1,53 @@
+/* ▶ ANIMACIONES. Las duraciones generales están en variables.css */
+
+/* Carga inicial: la tapa del álbum se abre */
+.portada-carga { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--marfil); perspective: 1200px; transition: opacity var(--medio); }
+.portada-carga__libro { position: relative; width: 13rem; height: 17rem; }
+.portada-carga__hoja, .portada-carga__tapa { position: absolute; inset: 0; border-radius: 3px 10px 10px 3px; }
+.portada-carga__hoja { background: var(--crema); box-shadow: var(--sombra); }
+.portada-carga__tapa { display: grid; place-items: center; padding: 1rem; background: var(--bordo); color: var(--rosa-palido); font: italic 500 1.9rem/1.2 var(--serif); text-align: center; transform-origin: left; box-shadow: inset 0 0 0 .7rem var(--bordo), inset 0 0 0 .75rem var(--rosa-empolvado); animation: abrir-tapa 1.2s var(--suave) .6s forwards; }
+.portada-carga.lista { opacity: 0; pointer-events: none; }
+@keyframes abrir-tapa { to { transform: rotateY(-145deg); } }
+
+/* Entrada escalonada de la portada (después de la tapa) */
+.entrada { opacity: 0; }
+body.abierto .entrada { animation: entrar var(--lento) var(--suave) calc(var(--orden) * .22s) forwards; }
+@keyframes entrar { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+
+/* Cambio de sección */
+.vista.entrando { animation: fundido var(--medio) ease both; }
+@keyframes fundido { from { opacity: 0; } }
+
+/* Aparición al hacer scroll (js/animations.js agrega .visible) */
+.revelar { opacity: 0; translate: 0 26px; transition: opacity var(--lento) var(--suave), translate var(--lento) var(--suave), transform var(--medio) var(--suave); }
+.revelar.visible { opacity: 1; translate: 0 0; }
+.revelar img:not(.sin-revelado) { filter: sepia(.6) brightness(1.15); transition: filter 1.8s ease .2s; }
+.revelar.visible img { filter: none; }
+
+/* Ventanas */
+.modal[open] { animation: aparecer var(--medio) var(--suave); }
+.modal.cerrando { animation: desaparecer var(--rapido) ease forwards; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+@keyframes desaparecer { to { opacity: 0; transform: translateY(16px) scale(.98); } }
+.carta { animation: fundido var(--lento) ease; }
+
+/* Sobre */
+@keyframes abrir-solapa { 0% { z-index: 3; } 50% { z-index: 0; } 100% { transform: rotateX(180deg); z-index: 0; } }
+@keyframes sacar-hoja { to { transform: translateY(-52%); } }
+@keyframes girar { to { rotate: 1turn; } }
+
+.reproductor:not([hidden]) { animation: entrar var(--medio) var(--suave) backwards; }
+
+/* Pétalos flotantes (cantidad en js/animations.js) */
+.petalos { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.petalos i { position: absolute; top: -2rem; width: .8rem; height: 1rem; border-radius: 80% 10% 70% 30%; background: var(--rosa-empolvado); opacity: .45; animation: caer linear infinite; }
+@keyframes caer { to { transform: translate3d(6rem, 112vh, 0) rotate(420deg); } }
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .entrada, .revelar { opacity: 1; translate: none; }
+  .revelar img { filter: none !important; }
+  .petalos, .portada-carga { display: none; }
+}

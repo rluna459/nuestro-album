@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675">
+<rect width="900" height="675" fill="#F8EFE8"/>
+<rect x="33.75" y="33.75" width="832.5" height="607.5" fill="none" stroke="#C58D9A" stroke-opacity=".35" stroke-width="2"/>
+<ellipse cx="450.0" cy="222.75" rx="33.4125" ry="60.75" transform="rotate(0 450.0 283.5)" fill="#C58D9A" opacity=".75"/><ellipse cx="450.0" cy="222.75" rx="33.4125" ry="60.75" transform="rotate(72 450.0 283.5)" fill="#C58D9A" opacity=".75"/><ellipse cx="450.0" cy="222.75" rx="33.4125" ry="60.75" transform="rotate(144 450.0 283.5)" fill="#C58D9A" opacity=".75"/><ellipse cx="450.0" cy="222.75" rx="33.4125" ry="60.75" transform="rotate(216 450.0 283.5)" fill="#C58D9A" opacity=".75"/><ellipse cx="450.0" cy="222.75" rx="33.4125" ry="60.75" transform="rotate(288 450.0 283.5)" fill="#C58D9A" opacity=".75"/><circle cx="450.0" cy="283.5" r="24.3" fill="#FFF8F1"/>
+<text x="450.0" y="459.00000000000006" font-family="Georgia,serif" font-style="italic" font-size="43.875" text-anchor="middle" fill="#493A43">Un recuerdo</text>
+</svg>
